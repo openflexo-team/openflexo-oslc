@@ -28,3 +28,15 @@ Status legend: `TODO` · `IN PROGRESS` · `BLOCKED` · `DONE` · `DEFERRED`.
 evaluated once.
 
 **Verified (2026-11-16).** ECJ compiles oslc-ta (no test module).
+
+## Dependencies
+
+### OSLC-F-2 — Move off Apache Wink and the Lyo snapshot artifacts  ·  `DEFERRED`
+
+**Problem.** The adapter is built on Apache Wink (retired) and on Lyo artifacts written by hand in `oslc-ta/build.gradle`,
+two of them snapshots (`oslc4j-core:3.0.0-SNAPSHOT`, `oslc-java-client:3.0.0-20150202.133917-1`), plus `servlet-api` 2.5
+and `oauth-httpclient4`. A snapshot can change or disappear, and none of them goes through a helper of the build plugin.
+
+**Options.** Migrate to a released Lyo client (4.x or later) through helpers of the build plugin, and remove the dead code
+met on the way; or retire the adapter for good. Deferred while the adapter is marked Retired. Comes from T-OSLC-1 of the former `TA-BACKLOG.md` of
+openflexo-technology-adapters.

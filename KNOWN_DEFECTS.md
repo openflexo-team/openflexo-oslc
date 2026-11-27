@@ -15,3 +15,18 @@
 
 **Way out.** Rewrite the OAuth handling without `oauth-httpclient4` and drop the Lyo client, or wait for a Lyo release
 that no longer needs it.
+
+## Test resources
+
+### OSLC-D-2 — Credentials of a Jazz test server are committed in the test resources  ·  `TODO`
+
+**Symptom.** `oslc-ta/src/test/resources/TestResourceCenter/Oslc/jazz.oslc` holds the OAuth settings of a Jazz server
+(`https://localhost:9443`): its keys `consumerKey`, `consumerSecret`, `login` and `password` have values, and so has the
+history of the repository.
+
+**What is verified (2026-11-26, read).** The four keys are not empty. Their values were not read nor copied anywhere: whether
+they are real credentials or the defaults of a local test server is not known.
+
+**What to do.** Check the values. If they are real, have them changed on the server first: removing them from the repository
+does not remove them from its history. Then replace them with placeholders, or have the resource read them through the
+`SecretsService`, as the REST adapter does with `secretRef`.
